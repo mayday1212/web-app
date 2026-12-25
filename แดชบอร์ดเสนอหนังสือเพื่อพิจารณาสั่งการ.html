@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>แดชบอร์ดเสนอหนังสือเพื่อพิจารณาสั่งการ</title>
+<meta name="claude:search" content="แดชบอร์ดสำหรับอัปโหลดหนังสือรับ (PDF) แล้วอ่านเลขที่หนังสือ เรียน เรื่อง ภารกิจ และเห็นควรมอบหมาย เพื่อเสนอผู้บังคับบัญชาพิจารณาสั่งการ แสดงเป็นการ์ดสรุปและตารางสถานะ คล้ายระบบสารบรรณอิเล็กทรอนิกส์">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--tx:#1b2433;--mu:#667085;--bd:#e1e6ee;--ac:#1d4ed8;--acs:#e8efff;--ok:#16794c;--oks:#e3f6ec;--wa:#a35a00;--was:#fff1db;--no:#b42318;--nos:#fde8e6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141c;--card:#192030;--tx:#e8ecf4;--mu:#9aa6bb;--bd:#2a3347;--ac:#7aa2ff;--acs:#1f2d52;--ok:#5fd09a;--oks:#14342a;--wa:#f3b45c;--was:#3a2a10;--no:#ff8f85;--nos:#3d1b18}}
+:root[data-theme="dark"]{--bg:#10141c;--card:#192030;--tx:#e8ecf4;--mu:#9aa6bb;--bd:#2a3347;--ac:#7aa2ff;--acs:#1f2d52;--ok:#5fd09a;--oks:#14342a;--wa:#f3b45c;--was:#3a2a10;--no:#ff8f85;--nos:#3d1b18}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Sarabun',system-ui,sans-serif;font-size:16px;line-height:1.5}
+.w{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:22px;margin:0 0 2px}.sub{color:var(--mu);margin:0 0 18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.st{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.st b{display:block;font-size:28px}.st span{color:var(--mu);font-size:14px}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:16px}
+.drop{border:2px dashed var(--bd);border-radius:12px;padding:22px;text-align:center;cursor:pointer;color:var(--mu)}
+.drop.on{border-color:var(--ac);background:var(--acs)}
+.drop b{color:var(--ac)}
+button{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:6px 12px;cursor:pointer}
+button.p{background:var(--ac);color:var(--bg);border-color:var(--ac);font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+textarea,input,select{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:6px 8px;width:100%}
+details summary{cursor:pointer;color:var(--mu)}
+.msg{margin-top:10px;font-size:14px;color:var(--mu)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.tools input{max-width:260px}.tools .f.on{background:var(--acs);border-color:var(--ac);color:var(--ac)}
+.item{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:12px}
+.hd{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start;margin-bottom:8px}
+.no{font-weight:700;color:var(--ac)}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600}
+.t0{background:var(--was);color:var(--wa)}.t1{background:var(--oks);color:var(--ok)}.t2{background:var(--nos);color:var(--no)}
+dl{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;margin:0}
+dt{color:var(--mu)}dd{margin:0;overflow-wrap:anywhere}
+.as{background:var(--acs);border-radius:8px;padding:8px 10px}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.act input{flex:1;min-width:180px;width:auto}
+.sel{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.sel select{width:auto;max-width:100%}.sel input{flex:1;min-width:200px;width:auto}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--bd);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:980px}
+th{background:var(--acs);color:var(--ac);text-align:left;padding:10px 12px;font-size:15px;white-space:nowrap}
+td{padding:10px 12px;border-top:1px solid var(--bd);vertical-align:top;overflow-wrap:anywhere}
+td.no{font-weight:700;color:var(--ac);min-width:130px}td.no .fn{font-weight:400}
+tr.item{background:none;border:0;border-radius:0;padding:0;margin:0}
+td .act input{min-width:140px;flex-basis:100%}
+td .sel input{min-width:140px}
+.doc{padding:0;overflow:hidden}
+.doc table{min-width:0;width:100%;table-layout:fixed}
+.doc th{width:150px;white-space:normal;background:var(--acs);color:var(--ac);padding:10px 12px;border-top:1px solid var(--bd);vertical-align:top;font-size:15px}
+.doc tr:first-child th,.doc tr:first-child td{border-top:0}
+.doc .act input{flex-basis:auto;min-width:180px}
+@media(max-width:560px){.doc th{width:104px;padding:8px}}
+.md,.mt,.mp{font-weight:700}
+:root{--cd:#c2410c;--ct:#15803d;--cp:#7e22ce}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--cd:#fdba74;--ct:#86efac;--cp:#d8b4fe}}
+:root[data-theme="dark"]{--cd:#fdba74;--ct:#86efac;--cp:#d8b4fe}
+.md{color:var(--cd)}.mt{color:var(--ct)}.mp{color:var(--cp)}
+@media(max-width:560px){
+.w{padding:14px 10px 50px}h1{font-size:19px}
+.stats{grid-template-columns:repeat(2,1fr);gap:8px}.st b{font-size:24px}
+button{min-height:42px}
+.tools{gap:6px}.tools input{max-width:none;width:100%}
+.doc table,.doc tbody,.doc tr,.doc th,.doc td{display:block;width:100%!important}
+.doc th{border-top:1px solid var(--bd);padding:6px 12px}
+.doc tr:first-child th{border-top:0}
+.doc td{border-top:0;padding:8px 12px 10px}
+.sel select{width:100%}.sel input{min-width:0;flex-basis:100%}
+.act button{flex:1 1 45%}.doc .act input{flex-basis:100%;min-width:0}
+}
+.hero{background:linear-gradient(135deg,#1e40af,#6d28d9);color:#fff;border-radius:18px;padding:18px 20px;margin-bottom:14px;box-shadow:0 6px 20px rgba(67,56,202,.25)}
+.hero h1{font-size:22px;margin:4px 0}.hero p{margin:0;opacity:.85}.hk{font-size:14px;opacity:.85}
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:4px;margin-bottom:14px}
+.tab{flex:1;border:0;background:none;border-radius:9px}.tab.on{background:var(--ac);color:var(--bg);font-weight:700}
+.st{border-radius:16px;box-shadow:0 1px 3px rgba(16,24,40,.08)}.st i{font-style:normal;font-size:20px}
+.s0{border-top:4px solid var(--ac)}.s1{border-top:4px solid var(--wa)}.s2{border-top:4px solid var(--ok)}.s3{border-top:4px solid var(--no)}
+.pnl{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;box-shadow:0 1px 3px rgba(16,24,40,.06)}
+.pnl h3{margin:0 0 12px;font-size:16px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:6px}
+.dn{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.lg{list-style:none;margin:0;padding:0}.lg li{margin:4px 0}.lg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:8px}
+.br{display:grid;grid-template-columns:minmax(90px,38%) 1fr 28px;gap:8px;align-items:center;margin:8px 0;font-size:14px}
+.bt{background:var(--acs);border-radius:99px;height:12px;overflow:hidden}.bf{background:linear-gradient(90deg,#2563eb,#7c3aed);height:100%;border-radius:99px}.br b{text-align:right}
+.sec{margin:20px 0 10px;font-size:17px}.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.pc{background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--wa);border-radius:16px;padding:14px 16px;box-shadow:0 1px 3px rgba(16,24,40,.06);margin:0}
+.pc.dc1{border-left-color:var(--ok)}.pc.dc2{border-left-color:var(--no)}
+.ph{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.ps{font-weight:700;font-size:16px}.kv{grid-template-columns:84px 1fr;margin:6px 0 10px}.kv dd .md,.kv dd .mt{font-weight:700}.pm{color:var(--tx);font-size:15px;margin-bottom:8px}
+.pa{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.chip{background:var(--acs);color:var(--ac);border-radius:99px;padding:3px 12px;font-weight:600;font-size:14px}
+.pc .act input{min-width:0;flex-basis:100%}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}.cg{grid-template-columns:1fr}.hero h1{font-size:19px}}
+.dtl{margin-top:8px;padding-top:8px;border-top:1px dashed var(--bd);font-size:14px}
+.hc{--hf:#0b2545}.h-to,.h-ms,.h-pl{--hc:#93c5fd}.h-sj,.h-dt{--hc:#bae6fd}
+dt.hc{background:var(--hc);color:var(--hf);border-radius:8px;padding:2px 10px;font-size:14px;font-weight:600;text-align:center;align-self:start}
+.doc th.hc{background:var(--hc);color:var(--hf);font-weight:600}
+.h-to{--ic:"👤"}.h-sj{--ic:"📌"}.h-ms{--ic:"🎯"}.h-dt{--ic:"🗓️"}.h-pl{--ic:"📍"}
+dt.hc,.doc th.hc{background:var(--hc)}
+dt.hc{display:flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;text-align:left;white-space:nowrap;box-shadow:0 2px 8px color-mix(in srgb,var(--hc) 40%,transparent)}
+dt.hc::before,.doc th.hc::before{content:none}
+.doc th.hc::before{margin-right:6px}
+.kv{grid-template-columns:112px 1fr!important}
+.sy{background:rgba(255,255,255,.2);padding:1px 10px;border-radius:99px;font-size:13px}
+.sy[data-s=ok]::before{content:"● ";color:#86efac}.sy[data-s=wait]::before{content:"● ";color:#fde68a}.sy[data-s=err]::before,.sy[data-s=off]::before{content:"● ";color:#fca5a5}
+.ed{display:inline-block;min-width:2.5em;padding:1px 5px;border-radius:6px;border-bottom:1px dashed var(--bd);outline:none;cursor:text}
+.ed.m{display:block}.ed:focus{background:var(--acs);border-bottom-color:var(--ac)}
+.ed:empty::before{content:attr(data-ph);color:var(--mu);font-weight:400}
+:root{--yf:#fff3b8;--yc:#fffbe3;--yb:#f2c230}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--yf:#3d3410;--yc:#2c2710;--yb:#c9a227}}
+:root[data-theme="dark"]{--yf:#3d3410;--yc:#2c2710;--yb:#c9a227}
+.pframe{background:var(--yf);border:2px solid var(--yb);border-radius:20px;padding:14px 14px 4px;margin:18px 0 6px;box-shadow:0 4px 16px rgba(242,194,48,.28)}
+.pft{margin:0 0 12px;font-size:19px}
+.pcnt{display:inline-block;background:var(--yb);color:#1b1500;border-radius:99px;padding:0 12px;margin-left:6px;font-size:16px}
+.pframe .pc,.pframe .pnl{background:var(--yc);border-color:var(--yb)}.pframe .pc{border-left:5px solid var(--wa)}
+.pframe .cg{margin-bottom:10px}
+.st.s1{background:var(--yc);border-color:var(--yb);border-top:4px solid var(--wa)}
+.kv{display:block!important;margin:6px 0 10px;border:0;padding:0}
+.kv .kr{display:grid;grid-template-columns:112px 1fr;gap:10px;align-items:start;padding:6px 0}
+.kv dd{margin:0}
+@media(max-width:560px){.kv .kr{grid-template-columns:92px 1fr}}
+dt.hc{justify-content:center;text-align:center;font-weight:800;font-size:15px}
+.doc th.hc{text-align:center;font-weight:800}
+#viewer{position:fixed;inset:0;z-index:50;background:rgba(10,15,25,.94);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#viewer[hidden]{display:none}
+.vbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;color:#fff;flex-wrap:wrap}
+.vbs{display:flex;gap:6px}.vbs button:disabled{opacity:.35}
+.vbody{flex:1;overflow:auto;text-align:center;padding:0 8px}
+#vimg{max-width:100%;background:#fff;border-radius:6px;cursor:zoom-in}#vimg.z{max-width:none;width:220%;cursor:zoom-out}
+.vhint{color:#9aa6bb;font-size:13px;text-align:center;padding:6px}
+button.vw{margin:2px 0 10px;border-color:var(--ac);color:var(--ac);font-weight:600}
+.empty{text-align:center;color:var(--mu);padding:30px}
+.fn{font-size:13px;color:var(--mu);margin-top:2px}
+@media(max-width:560px){dl{grid-template-columns:1fr}dt{margin-top:6px}}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="hero"><div class="hk">เรียน ผู้บังคับบัญชา · <span id="today"></span> · <span id="sync" class="sy" data-s="off">ในเครื่องนี้</span></div>
+<h1>📑 สรุปหนังสือเสนอเพื่อทราบและพิจารณาสั่งการ</h1>
+<p>เรื่อง · ภารกิจ · เห็นควรมอบหมาย — สรุปจากหนังสือรับ พร้อมให้พิจารณาสั่งการ</p></div>
+<div class="tabs"><button class="tab on" data-v="dash">📊 แดชบอร์ด</button><button class="tab" data-v="list">📥 นำเข้า / รายการหนังสือ</button></div>
+
+<div class="stats" id="stats"></div>
+
+<div class="box" id="upbox">
+  <div class="drop" id="drop">แตะหรือลากไฟล์ PDF / JPG / PNG มาวาง · <b>เลือกไฟล์</b> (เลือกได้หลายไฟล์)</div>
+  <input type="file" id="file" accept="application/pdf,image/jpeg,image/png,.pdf,.jpg,.jpeg,.png" multiple hidden>
+  <div style="margin-top:10px"><button class="p" id="camBtn">📷 ถ่ายภาพหนังสือ</button><input type="file" id="cam" accept="image/*" capture="environment" hidden></div>
+  <div class="msg" id="msg"></div>
+  <details style="margin-top:10px"><summary>ตั้งค่าหน่วยงาน/ผู้รับผิดชอบ (ใช้ประกอบการเสนอ “เห็นควรมอบหมาย”)</summary>
+    <textarea id="units" rows="4" style="margin-top:8px"></textarea>
+    <div class="fn">พิมพ์ชื่อหน่วย/ตำแหน่ง บรรทัดละ 1 รายการ</div>
+  </details>
+</div>
+
+<div id="dash"></div>
+<div class="tools" id="tools">
+  <input id="q" placeholder="ค้นหา เลขที่ / เรื่อง / เรียน…">
+  <button class="f on" data-f="all">ทั้งหมด</button>
+  <button class="f" data-f="0">รอพิจารณา</button>
+  <button class="f" data-f="1">สั่งการแล้ว</button>
+  <button class="f" data-f="2">ส่งกลับ</button>
+  <button id="clr" style="margin-left:auto">ล้างรายการ</button>
+</div>
+<div class="fn" style="margin-bottom:8px">สีในช่องภารกิจ: <span class="md">วันที่</span> · <span class="mt">เวลา</span> · <span class="mp">สถานที่</span></div>
+<div id="list"></div>
+</div>
+
+<div id="viewer" hidden><div class="vbar"><span id="vtitle"></span><span class="vbs"><button id="vprev">◀</button><button id="vnext">▶</button><button id="vclose" class="p">ปิด</button></span></div>
+<div class="vbody"><img id="vimg" alt="ไฟล์หนังสือ"></div><div class="vhint">แตะที่ภาพเพื่อซูม</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+const KEY='letters-v1',UKEY='units-v2';
+const DEF_UNITS='งานสอบสวน\nงานสืบสวน\nงานป้องกันปราบปราม\nงานจราจร\nงานอำนวยการ';
+let items=[],filter='all',sample=null,view='dash',db=null,cloudReady=false,pendingR=false,deb={},assets=null,sess={},vw={it:null,i:0};
+const $=s=>document.querySelector(s);
+const ar=s=>String(s??'').replace(/[๐-๙]/g,c=>String(c.charCodeAt(0)-0x0E50));
+const esc=s=>ar(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function load(){try{items=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){items=[]}
+ let u=null;try{u=localStorage.getItem(UKEY)}catch(e){}
+ $('#units').value=u||DEF_UNITS}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}}
+$('#units').addEventListener('change',()=>{try{localStorage.setItem(UKEY,$('#units').value)}catch(e){}
+ if(db)db.doc('config/units').set({text:$('#units').value}).catch(()=>setSync('บันทึกขึ้นระบบไม่ได้ — ต้องได้รับสิทธิ์ผู้มีส่วนร่วม','err'))});
+function urlsOf(it){return(it.imgs&&it.imgs.length)?it.imgs.map(id=>'/_blob/'+id):(sess[it.id]||[])}
+function vb(i){const n=urlsOf(i).length;return n?`<button class="vw" data-v="${esc(i.id)}">ดูไฟล์หนังสือ (${n} หน้า)</button>`:''}
+function openViewer(id){const it=items.find(x=>x.id==id);if(!it||!urlsOf(it).length)return;vw={it,i:0};showV();$('#viewer').hidden=false}
+function showV(){const u=urlsOf(vw.it);$('#vtitle').textContent=(vw.it.file||'')+' · หน้า '+(vw.i+1)+'/'+u.length;
+ const im=$('#vimg');im.src=u[vw.i];im.classList.remove('z');$('#vprev').disabled=vw.i<=0;$('#vnext').disabled=vw.i>=u.length-1}
+$('#vclose').onclick=()=>{$('#viewer').hidden=true};
+$('#vprev').onclick=()=>{if(vw.i>0){vw.i--;showV()}};$('#vnext').onclick=()=>{if(vw.i<urlsOf(vw.it).length-1){vw.i++;showV()}};
+$('#vimg').onclick=e=>e.target.classList.toggle('z');
+document.addEventListener('keydown',e=>{if($('#viewer').hidden)return;if(e.key==='Escape')$('#viewer').hidden=true;
+ if(e.key==='ArrowLeft')$('#vprev').click();if(e.key==='ArrowRight')$('#vnext').click()});
+async function previewBlobs(f,img){
+ if(img)return[await shrink(f)];
+ const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,out=[];
+ for(let n=1;n<=Math.min(pdf.numPages,5);n++){const pg=await pdf.getPage(n),vp=pg.getViewport({scale:1.6}),c=document.createElement('canvas');
+  c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+  out.push(await new Promise(r=>c.toBlob(r,'image/jpeg',0.8)))}
+ return out}
+async function attachImgs(it,f,img){try{
+ const bl=(await previewBlobs(f,img)).filter(Boolean);if(!bl.length)return;
+ sess[it.id]=bl.map(b=>URL.createObjectURL(b));safeRender();
+ if(assets){try{const ids=[];for(const b of bl)ids.push((await assets.upload(b)).id);it.imgs=ids;persist(it,['imgs']);safeRender()}
+  catch(e){setSync('อัปโหลดไฟล์หนังสือขึ้นระบบไม่ได้ — ดูได้เฉพาะเครื่องนี้','err')}}
+}catch(e){console.error(e)}}
+function setSync(t,c){const e=$('#sync');if(e){e.textContent=t;e.dataset.s=c}}
+function clone(it){const o={};for(const k in it)if(it[k]!==undefined)o[k]=it[k];return o}
+function persist(it,fields,debounce){save();if(!db)return;
+ const go=()=>{const ref=db.doc('letters/'+it.id);let p;
+  if(fields){const patch={};fields.forEach(k=>patch[k]=it[k]??'');p=ref.update(patch).catch(()=>ref.set(clone(it)))}else p=ref.set(clone(it));
+  p.catch(()=>setSync('บันทึกขึ้นระบบไม่ได้ — ต้องได้รับสิทธิ์ผู้มีส่วนร่วม','err'))};
+ if(debounce){clearTimeout(deb[it.id]);deb[it.id]=setTimeout(go,600)}else go()}
+function removeItem(it){items=items.filter(x=>x!==it);save();
+ if(assets)(it.imgs||[]).forEach(id=>{try{assets.delete(id).catch(()=>{})}catch(e){}});
+ if(db)db.doc('letters/'+it.id).delete().catch(()=>setSync('ลบบนระบบไม่ได้ — ต้องได้รับสิทธิ์ผู้มีส่วนร่วม','err'))}
+function safeRender(){const a=document.activeElement;
+ if(a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable)&&(a.closest('#list')||a.closest('#dash')||a.id==='units')){pendingR=true;return}render()}
+document.addEventListener('focusout',()=>{if(pendingR)setTimeout(()=>{const a=document.activeElement;
+ if(pendingR&&!(a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable))){pendingR=false;render()}},600)});
+
+const MO='(?:มกราคม|กุมภาพันธ์|มีนาคม|เมษายน|พฤษภาคม|มิถุนายน|กรกฎาคม|สิงหาคม|กันยายน|ตุลาคม|พฤศจิกายน|ธันวาคม|ม\\.ค\\.|ก\\.พ\\.|มี\\.ค\\.|เม\\.ย\\.|พ\\.ค\\.|มิ\\.ย\\.|ก\\.ค\\.|ส\\.ค\\.|ก\\.ย\\.|ต\\.ค\\.|พ\\.ย\\.|ธ\\.ค\\.)';
+function clean(m){return stripIssued(m).replace(/\[\[[dtp]:(.+?)\]\]/g,'$1')}
+function pick(m,k){m=stripIssued(m);const r=new RegExp('\\[\\['+k+':(.+?)\\]\\]','g');let a=[],x;while((x=r.exec(m)))a.push(x[1]);if(a.length)return a;
+ const c=clean(m);let re;
+ if(k==='d')re=new RegExp('(?:วัน[ก-๙]+ที่\\s*)?\\d{1,2}(?:\\s*-\\s*\\d{1,2})?\\s*'+MO+'\\s*(?:พ\\.ศ\\.\\s*)?\\d{4}','g');
+ else if(k==='t')re=/(?:เวลา\s*)?\d{1,2}[.:]\d{2}(?:\s*-\s*\d{1,2}[.:]\d{2})?\s*น\./g;
+ else re=/(?:ณ\s+|ห้องประชุม|โรงแรม)[^\s,;()]+(?:\s+[^\s,;()]+){0,4}?(?=\s*(?:เวลา|วันที่|โดย|และ|เพื่อ|$|[,;]))/g;
+ return c.match(re)||[]}
+function stripIssued(m){m=ar(m);
+ const D='(?:\\[\\[d:)?\\d{1,2}\\s*'+MO+'\\s*(?:พ\\.ศ\\.\\s*)?\\d{2,4}(?:\\]\\])?';
+ return String(m||'')
+  .replace(new RegExp('\\(?(?:ตาม|อ้างถึง)?หนังสือ(?:\\s*ที่\\s*[^()]{0,40}?)?(?:\\s*ฉบับ)?\\s*ลง(?:วันที่)?\\s*'+D+'\\)?\\s*','g'),'')
+  .replace(new RegExp('\\(?ลง(?:วันที่)?\\s*'+D+'\\)?\\s*','g'),'')
+  .replace(/^[\s,;]+/,'').trim()}
+function dtp3(i){const f=(v,k)=>String(v||'').trim()||pick(i.mission,k).join(', ');
+ return{d:f(i.date,'d'),t:f(i.time,'t').replace(/^เวลา\s*/,''),p:f(i.place,'p').replace(/^ณ\s*/,'')}}
+function ed(f,v,c,ph){return `<span class="ed ${c}" contenteditable="true" data-f="${f}" data-ph="${ph}">${esc(v)}</span>`}
+function dtLine(i){const {d,t,p}=dtp3(i);return `<div class="dtl"><b>วันที่</b> ${ed('date',d,'md','ระบุ')} · <b>เวลา</b> ${ed('time',t,'mt','ระบุ')} · <b>สถานที่</b> ${ed('place',p,'mp','ระบุ')}</div>`}
+function dtLineOld(i){const {d,t,p}=dtp3(i),a=[];
+ if(d)a.push(`<b>วันที่</b> <span class="md">${esc(d)}</span>`);
+ if(t)a.push(`<b>เวลา</b> <span class="mt">${esc(t)}</span>`);
+ if(p)a.push(`<b>สถานที่</b> <span class="mp">${esc(p)}</span>`);
+ return a.length?`<div class="dtl">${a.join(' · ')}</div>`:''}
+function stripDTP(m){
+ let c=stripIssued(m).replace(/\[\[[dtp]:(.+?)\]\]/g,'');
+ ['d','t','p'].forEach(k=>pick(c,k).forEach(x=>{c=c.replace(x,' ')}));
+ const W='(?:ภายในวันที่|ภายในวัน|ภายใน|ก่อนวันที่|ก่อน|จัดขึ้น|ในวัน|ใน|เมื่อ|ณ|เวลา|วันที่|ตั้งแต่|ถึง|ระหว่าง|ที่|และ|-|–)';
+ for(let n=0;n<3;n++)c=c.replace(new RegExp('[\\s,;]*'+W+'?[\\s,;]*$'),'').replace(new RegExp('^[\\s,;]*'+W+'[\\s,;]+'),'');
+ return c.replace(/\s{2,}/g,' ').replace(/\s+([,;])/g,'$1').trim()}
+function fmtM(m){
+ m=stripIssued(m);
+ if(!m)return '-';
+ let h=esc(m);
+ if(/\[\[[dtp]:/.test(h))return h.replace(/\[\[([dtp]):(.+?)\]\]/g,(_,k,t)=>`<span class="m${k}">${t}</span>`);
+ h=h.replace(new RegExp('(?:วัน[ก-๙]+ที่\\s*)?\\d{1,2}(?:\\s*-\\s*\\d{1,2})?\\s*'+MO+'\\s*(?:พ\\.ศ\\.\\s*)?\\d{4}','g'),t=>`<span class="md">${t}</span>`);
+ h=h.replace(/(?:เวลา\s*)?\d{1,2}[.:]\d{2}(?:\s*-\s*\d{1,2}[.:]\d{2})?\s*น\./g,t=>`<span class="mt">${t}</span>`);
+ h=h.replace(/(?:ณ\s+|ห้องประชุม|โรงแรม)[^\s,;()<]+(?:\s+[^\s,;()<]+){0,4}?(?=\s*(?:เวลา|วันที่|โดย|และ|เพื่อ|<|$|[,;]))/g,t=>`<span class="mp">${t}</span>`);
+ return h}
+function asText(i){if(i.sel==='rep')return 'มอบผู้แทน: '+(esc(i.rep)||'(ยังไม่ระบุชื่อ)');if(i.sel&&i.sel!=='ai')return esc(i.sel);return esc(i.assign)||'-'}
+function selOpts(i){const cur=i.sel||'ai';const us=$('#units').value.split('\n').map(x=>x.trim()).filter(Boolean);
+ const o=[['ai','ตามที่ระบบเสนอ'],...us.map(u=>[u,u]),['rep','มอบผู้แทน']];
+ return o.map(([v,t])=>`<option value="${esc(v)}"${v===cur?' selected':''}>${esc(t)}</option>`).join('')}
+function unitsOf(i){
+ if(i.sel==='rep')return ['ผู้แทน'+(i.rep?': '+i.rep:'')];
+ if(i.sel&&i.sel!=='ai')return [i.sel];
+ const us=$('#units').value.split('\n').map(x=>x.trim()).filter(Boolean);
+ const f=us.filter(u=>(i.assign||'').includes(u));
+ return f.length?f:['รอผู้บังคับบัญชากำหนด']}
+function dashHTML(){
+ if(!items.length)return '<div class="pnl empty">ยังไม่มีหนังสือเสนอ<br><br><button class="p" data-go="1">📥 นำเข้าหนังสือ</button></div>';
+ const cnt=[0,1,2].map(n=>items.filter(i=>i.status==n).length),tot=items.length;
+ const col=['var(--wa)','var(--ok)','var(--no)'],nm=['รอพิจารณา','สั่งการแล้ว','ส่งกลับ'],C=2*Math.PI*54;
+ let cum=0,arcs='';
+ cnt.forEach((v,k)=>{if(!v)return;const l=C*v/tot;arcs+=`<circle cx="70" cy="70" r="54" fill="none" stroke-width="16" style="stroke:${col[k]}" stroke-dasharray="${l} ${C-l}" stroke-dashoffset="${-cum}" transform="rotate(-90 70 70)"/>`;cum+=l});
+ const lg=cnt.map((v,k)=>`<li><i style="background:${col[k]}"></i>${nm[k]} <b>${v}</b></li>`).join('');
+ const g={};items.filter(i=>i.status!=2).forEach(i=>unitsOf(i).forEach(u=>g[u]=(g[u]||0)+1));
+ const ge=Object.entries(g).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,...ge.map(x=>x[1]));
+ const bars=ge.map(([u,n])=>`<div class="br"><div class="bl">${esc(u)}</div><div class="bt"><div class="bf" style="width:${Math.round(n/mx*100)}%"></div></div><b>${n}</b></div>`).join('')||'<div class="fn">-</div>';
+ const pend=items.filter(i=>i.status==0),done=items.filter(i=>i.status!=0).slice(0,6);
+ const kv=i=>{const {d,t,p:pl}=dtp3(i);
+  return `<dl class="kv"><div class="kr h-to"><dt class="hc h-to">เรียน</dt><dd>${esc(i.to)||'-'}</dd></div>
+  <div class="kr h-sj"><dt class="hc h-sj">เรื่อง</dt><dd class="ps">${esc(i.subject)||'-'}</dd></div>
+  <div class="kr h-ms"><dt class="hc h-ms">ภารกิจ</dt><dd>${ed('mission',stripDTP(i.mission),'m','ภารกิจ')}</dd></div>
+  <div class="kr h-dt"><dt class="hc h-dt">วัน-เวลา</dt><dd>${ed('date',d,'md','วันที่')} ${ed('time',t,'mt','เวลา')}</dd></div>
+  <div class="kr h-pl"><dt class="hc h-pl">สถานที่</dt><dd>${ed('place',pl,'mp','สถานที่')}</dd></div></dl>`};
+ const pc=pend.map(i=>`<div class="item pc" data-id="${i.id}">${kv(i)}${vb(i)}
+  <div class="pa"><span class="fn">เห็นควรมอบหมาย</span><span class="chip">${asText(i)}</span></div>
+  <div class="act"><input placeholder="ข้อสั่งการ (ถ้ามี)"><button class="p" data-a="1">เห็นชอบ/สั่งการ</button><button data-a="2">ส่งกลับ</button></div></div>`).join('')||'<div class="pnl fn">ไม่มีเรื่องค้างพิจารณา 🎉</div>';
+ const dc=done.map(i=>`<div class="pc dc${i.status}" data-id="${i.id}"><div class="ph"><span class="tag t${i.status}">${nm[i.status]}</span></div>${kv(i)}${vb(i)}
+  <div class="pa"><span class="fn">มอบหมาย</span><span class="chip">${asText(i)}</span></div>${i.order?`<div class="pm">ข้อสั่งการ: ${esc(i.order)}</div>`:''}</div>`).join('')||'<div class="pnl fn">ยังไม่มีผลการสั่งการ</div>';
+ return `<div class="grid2"><div class="pnl"><h3>สัดส่วนสถานะ</h3><div class="dn"><svg viewBox="0 0 140 140" width="140" height="140"><circle cx="70" cy="70" r="54" fill="none" stroke-width="16" style="stroke:var(--bd)"/>${arcs}<text x="70" y="68" text-anchor="middle" font-size="28" font-weight="700" fill="currentColor">${tot}</text><text x="70" y="88" text-anchor="middle" font-size="12" fill="currentColor" opacity=".6">เรื่อง</text></svg><ul class="lg">${lg}</ul></div></div>
+ <div class="pnl"><h3>ภาระงานตามหน่วยที่เห็นควรมอบหมาย</h3>${bars}</div></div>
+ <section class="pframe"><h3 class="pft">รอพิจารณาสั่งการ <span class="pcnt">${pend.length}</span></h3><div class="cg">${pc}</div></section>
+ <h3 class="sec">✅ ผลการสั่งการล่าสุด</h3><div class="cg">${dc}</div>`}
+function render(){
+ const c=[0,1,2].map(n=>items.filter(i=>i.status==n).length);
+ $('#stats').innerHTML=[['ทั้งหมด',items.length],['รอพิจารณา',c[0]],['สั่งการแล้ว',c[1]],['ส่งกลับ',c[2]]]
+  .map(([a,b],k)=>`<div class="st s${k}"><b>${b}</b><span>${a}</span></div>`).join('');
+ $('#dash').innerHTML=dashHTML();
+ ['upbox','tools','list'].forEach(id=>$('#'+id).style.display=view==='list'?'':'none');$('#dash').style.display=view==='dash'?'':'none';
+ document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===view));
+ const q=$('#q').value.trim().toLowerCase();
+ const rows=items.filter(i=>(filter=='all'||i.status==filter)&&(!q||[i.no,i.to,i.subject,clean(i.mission)].join(' ').toLowerCase().includes(q)));
+ const L=['รอพิจารณา','สั่งการแล้ว','ส่งกลับ'];
+ $('#list').innerHTML=rows.length?rows.map(i=>`<div class="item doc" data-id="${i.id}"><table><tbody>
+ <tr><th>เลขที่หนังสือ</th><td class="no">${esc(i.no)||'-'}<div class="fn">${esc(i.file)}</div>${vb(i)}</td></tr>
+ <tr><th class="hc h-to">เรียน</th><td>${esc(i.to)||'-'}</td></tr>
+ <tr><th class="hc h-sj">เรื่อง</th><td>${esc(i.subject)||'-'}</td></tr>
+ <tr><th class="hc h-ms">ภารกิจ</th><td>${ed('mission',stripDTP(i.mission),'m','ภารกิจ')}${dtLine(i)}</td></tr>
+ <tr><th>เห็นควรมอบหมาย</th><td><div class="as">${asText(i)}</div><div class="sel"><select data-k="sel">${selOpts(i)}</select><input data-k="rep" placeholder="พิมพ์ชื่อ/ตำแหน่งผู้แทน" value="${esc(i.rep||'')}" ${i.sel==='rep'?'':'hidden'}></div></td></tr>
+ <tr><th>สถานะ / สั่งการ</th><td><span class="tag t${i.status}">${L[i.status]}</span>
+  <div class="act"><input placeholder="ข้อสั่งการของผู้บังคับบัญชา (ถ้ามี)" value="${esc(i.order||'')}">
+  <button class="p" data-a="1">สั่งการ/เห็นชอบ</button><button data-a="2">ส่งกลับ</button><button data-a="0">รอพิจารณา</button><button data-a="d">ลบ</button></div></td></tr>
+</tbody></table></div>`).join(''):'<div class="empty">ยังไม่มีรายการ — อัปโหลดหนังสือรับ PDF/JPG เพื่อเริ่มต้น</div>';
+}
+const onAct=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v){openViewer(b.dataset.v);return}
+ const el=b.closest('.item'),it=items.find(x=>x.id==el.dataset.id),a=b.dataset.a;
+ if(a=='d'){removeItem(it)}else{it.status=+a;it.order=el.querySelector('.act input').value.trim();persist(it,['status','order'])}
+ render()};
+$('#list').addEventListener('click',onAct);$('#dash').addEventListener('click',e=>{if(e.target.closest('[data-go]')){view='list';render();return}onAct(e)});
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{view=t.dataset.v;render()});
+$('#today').textContent=new Date().toLocaleDateString('th-TH',{dateStyle:'long'});
+$('#list').addEventListener('change',e=>{const s=e.target.closest('select[data-k=sel]');if(!s)return;
+ const it=items.find(x=>x.id==s.closest('.item').dataset.id);it.sel=s.value;persist(it,['sel']);render();
+ if(s.value==='rep'){const el=document.querySelector(`.item[data-id="${it.id}"] input[data-k=rep]`);if(el)el.focus()}});
+$('#list').addEventListener('input',e=>{const r=e.target.closest('input[data-k=rep]');if(!r)return;
+ const el=r.closest('.item'),it=items.find(x=>x.id==el.dataset.id);it.rep=r.value;persist(it,['rep'],true);el.querySelector('.as').innerHTML=asText(it)});
+$('#q').addEventListener('input',render);
+document.querySelectorAll('.f').forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll('.f').forEach(x=>x.classList.toggle('on',x==b));render()});
+$('#clr').onclick=()=>{if($('#clr').dataset.s){[...items].forEach(removeItem);render();$('#clr').textContent='ล้างรายการ';delete $('#clr').dataset.s}else{$('#clr').dataset.s=1;$('#clr').textContent='กดอีกครั้งเพื่อยืนยัน';setTimeout(()=>{$('#clr').textContent='ล้างรายการ';delete $('#clr').dataset.s},3000)}};
+
+// ---- upload
+const drop=$('#drop'),fi=$('#file');
+drop.onclick=()=>fi.click();
+['dragover','dragenter'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('on')}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('on')}));
+drop.addEventListener('drop',e=>handle([...e.dataTransfer.files]));
+fi.onchange=()=>{handle([...fi.files]);fi.value=''};
+$('#camBtn').onclick=()=>$('#cam').click();
+$('#cam').onchange=e=>{handle([...e.target.files]);e.target.value=''};
+async function shrink(f){try{const bm=await createImageBitmap(f);const sc=Math.min(1,2000/Math.max(bm.width,bm.height));if(sc===1&&f.size<1.5e6)return f;const c=document.createElement('canvas');c.width=Math.round(bm.width*sc);c.height=Math.round(bm.height*sc);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(b=>r(b||f),'image/jpeg',0.85))}catch(e){return f}}
+
+async function pdfText(file){
+ pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+ const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+ let out='';
+ for(let p=1;p<=Math.min(pdf.numPages,6);p++){
+  const tc=await(await pdf.getPage(p)).getTextContent();let y=null,line='';
+  for(const t of tc.items){const yy=Math.round(t.transform[5]);
+   if(y!==null&&Math.abs(yy-y)>3){out+=line+'\n';line=''}
+   line+=t.str+(t.hasEOL?'\n':'');y=yy}
+  out+=line+'\n'}
+ return ar(out.replace(/[ \t]+/g,' ')).trim();
+}
+function regexExtract(t){
+ const m=(r)=>{const x=t.match(r);return x?x[1].trim():''};
+ return{no:m(/(?:^|\n)\s*ที่\s*([^\n]{3,40})/),
+  to:m(/(?:^|\n)\s*เรียน\s*([^\n]+)/),
+  subject:m(/(?:^|\n)\s*เรื่อง\s*([^\n]+(?:\n(?!\s*(?:เรียน|อ้างถึง|สิ่งที่ส่งมาด้วย))[^\n]+)?)/).replace(/\s*\n\s*/g,' '),
+  mission:'',assign:''}
+}
+async function analyze(text,units,img){
+ const base=img?{no:"",to:"",subject:"",mission:"",assign:""}:regexExtract(text);
+ if(!sample)return base;
+ let opts={modelTier:"default"};
+ if(img){let lim=null;try{lim=await sample.limits()}catch(e){}
+  if(!lim||!lim.images){base.err="ยังอ่านรูปภาพไม่ได้ในสภาพแวดล้อมนี้";return base}
+  opts.images=[await shrink(img)]}
+ const prompt=`คุณเป็นเจ้าหน้าที่สารบรรณไทย อ่าน${img?"ภาพถ่าย/สแกนหนังสือรับที่แนบมา (อ่านข้อความจากภาพให้ละเอียด)":"ข้อความจากหนังสือรับ (ดึงจาก PDF อาจมีตัวอักษรเพี้ยน)"} แล้วสรุปเป็น JSON เท่านั้น ไม่มีข้อความอื่น/ไม่มี markdown
+คีย์: "no" = เลขที่หนังสือ (บรรทัด "ที่ ..." ไม่ใช่วันที่), "to" = ผู้รับตามบรรทัด "เรียน", "subject" = เรื่อง, "mission" = ภารกิจที่หนังสือขอให้ดำเนินการ สรุปให้สั้นที่สุดเพียง 1 ประโยคหรือวลี (ไม่เกิน 20 คำ) ระบุเฉพาะสิ่งที่ต้องทำ ห้ามอธิบายความเป็นมา เหตุผล วัตถุประสงค์ หรือรายละเอียดเพิ่มเติม ห้ามใส่วันที่ลงหนังสือ (เช่น "หนังสือลงวันที่ ...") ในผลลัพธ์ใดๆ และ "mission" ต้องไม่มีวันที่ เวลา หรือสถานที่ปนอยู่เลย ให้แยกไปไว้ในคีย์อื่น: "date" = วันที่ของกิจกรรมหรือกำหนดส่งงาน (หลายวันคั่นด้วย , ), "time" = เวลา (ไม่ต้องมีคำว่า เวลา นำหน้า), "place" = สถานที่หรือช่องทาง (ไม่ต้องมีคำว่า ณ นำหน้า) ถ้าหนังสือไม่ระบุให้ใส่ "", "assign" = เห็นควรมอบหมายหน่วยใดจากรายชื่อด้านล่างเท่านั้น (เลือก 1-2 หน่วยที่เหมาะสมที่สุด) พร้อมเหตุผลสั้นๆ ถ้าไม่มีหน่วยที่เหมาะให้ระบุว่า "เห็นควรให้ผู้บังคับบัญชาพิจารณา"
+ใช้ตัวเลขอารบิก (0-9) เท่านั้น ห้ามใช้เลขไทย ถ้าไม่พบข้อมูลใดให้ใส่ "".
+รายชื่อหน่วย:
+${units}
+${img?"":"--- ข้อความหนังสือ ---\n"+text.slice(0,9000)}`;
+ try{const r=await sample.json(prompt,opts);
+  return{no:r.no||base.no,to:r.to||base.to,subject:r.subject||base.subject,mission:r.mission||'',assign:r.assign||'',date:r.date||'',time:r.time||'',place:r.place||''}}
+ catch(e){base.err=e&&e.code;return base}
+}
+async function handle(files){
+ const isImg=f=>/^image\/(jpe?g|png)$/i.test(f.type)||/\.(jpe?g|png)$/i.test(f.name);
+ files=files.filter(f=>/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name)||isImg(f));
+ if(!files.length)return;
+ const units=$('#units').value.trim()||DEF_UNITS;
+ for(let k=0;k<files.length;k++){
+  const f=files[k];$('#msg').textContent=`กำลังอ่านไฟล์ ${k+1}/${files.length}: ${f.name} …`;
+  try{
+   const img=isImg(f);
+   const text=img?'':await pdfText(f);
+   if(!img&&text.length<20){$('#msg').textContent=`${f.name}: ไม่พบข้อความในไฟล์ PDF (อาจเป็นไฟล์สแกน) — ลองบันทึกหน้าเป็นรูป JPG แล้วอัปโหลดแทน`;continue}
+   const r=await analyze(text,units,img?f:null);
+   for(const k in r)if(typeof r[k]==='string')r[k]=ar(r[k]);
+   const ni={id:Date.now()+'-'+k,ts:Date.now(),file:f.name,status:0,order:'',...r};items.unshift(ni);persist(ni);render();attachImgs(ni,f,img);
+   if(r.err)$('#msg').textContent='อ่านอัตโนมัติไม่สำเร็จ ('+r.err+') — โปรดตรวจสอบ/กรอกข้อมูลเอง';
+  }catch(e){$('#msg').textContent=`${f.name}: อ่านไฟล์ไม่สำเร็จ`;console.error(e)}
+ }
+ if(!$('#msg').textContent.includes('ไม่'))$('#msg').textContent='อ่านเสร็จแล้ว '+files.length+' ไฟล์';
+}
+document.addEventListener('focusout',e=>{const el=e.target.closest&&e.target.closest('.ed');if(!el)return;
+ const box=el.closest('[data-id]'),it=box&&items.find(x=>x.id==box.dataset.id);if(!it)return;
+ const f=el.dataset.f,val=el.textContent.replace(/\s+/g,' ').trim(),v=dtp3(it);
+ const cur={mission:stripDTP(it.mission),date:v.d,time:v.t,place:v.p}[f];
+ if(val===cur)return;
+ if(!it.frozen){it.date=v.d;it.time=v.t;it.place=v.p;it.mission=stripDTP(it.mission);it.frozen=true}
+ it[f]=val;persist(it,['mission','date','time','place','frozen']);if(!val)render()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('ed')){e.preventDefault();e.target.blur()}});
+document.addEventListener('paste',e=>{if(e.target.classList&&e.target.classList.contains('ed')){e.preventDefault();
+ document.execCommand('insertText',false,(e.clipboardData.getData('text')||'').replace(/\s+/g,' '))}});
+load();render();
+(async()=>{try{if(window.claude&&claude.use)sample=await claude.use('sample')}catch(e){sample=null}})();
+(async()=>{
+ try{if(window.claude&&claude.use)assets=await claude.use('assets')}catch(e){assets=null}
+ try{if(window.claude&&claude.use)db=await claude.use('db')}catch(e){db=null}
+ if(!db){setSync('ในเครื่องนี้ (ยังไม่ซิงก์)','off');return}
+ setSync('กำลังเชื่อมต่อ…','wait');
+ const tm=setTimeout(()=>{if(!cloudReady)setSync('เชื่อมต่อไม่ได้ — ใช้ข้อมูลในเครื่อง','off')},10000);
+ db.collection('letters').onSnapshot(snap=>{
+  if(!cloudReady&&snap.metadata.fromCache)return;
+  const first=!cloudReady;cloudReady=true;clearTimeout(tm);
+  const cloud=snap.docs.map(d=>({...d.data(),id:d.id}));let keep=[];
+  if(first){let mig='';try{mig=localStorage.getItem('mig-v1')}catch(e){}
+   if(!mig){const ids=new Set(cloud.map(c=>c.id));keep=items.filter(i=>!ids.has(i.id));
+    keep.forEach(i=>{i.ts=i.ts||parseInt(i.id)||Date.now();db.doc('letters/'+i.id).set(clone(i)).catch(()=>{})});
+    try{localStorage.setItem('mig-v1','1')}catch(e){}}}
+  items=[...cloud,...keep].sort((a,b)=>(b.ts||0)-(a.ts||0));save();
+  setSync('ซิงก์อัตโนมัติ','ok');safeRender()},
+  ()=>setSync('เชื่อมต่อระบบซิงก์ไม่ได้','off'));
+ db.doc('config/units').onSnapshot(sn=>{if(!sn.exists)return;const t=sn.data().text;
+  if(typeof t==='string'&&t&&t!==$('#units').value&&document.activeElement!==$('#units')){$('#units').value=t;try{localStorage.setItem(UKEY,t)}catch(e){}safeRender()}},()=>{});
+})();
+</script>
+</body>
+</html>
